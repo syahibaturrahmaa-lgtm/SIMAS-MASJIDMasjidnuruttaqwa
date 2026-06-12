@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMAS — Masjid Nurul Taqwa</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal:        #0d9488;
+  --teal-d:      #0f766e;
+  --teal-l:      #2dd4bf;
+  --teal-glow:   rgba(45,212,191,0.18);
+  --gold:        #d97706;
+  --gold-l:      #fbbf24;
+  --gold-glow:   rgba(251,191,36,0.15);
+  --ruby:        #e11d48;
+  --ruby-l:      #fb7185;
+  --indigo:      #4f46e5;
+  --indigo-l:    #818cf8;
+  --navy:        #020c18;
+  --navy2:       #071220;
+  --navy3:       #0c1e30;
+  --card:        rgba(255,255,255,0.03);
+  --card-h:      rgba(255,255,255,0.06);
+  --border:      rgba(255,255,255,0.07);
+  --border-h:    rgba(45,212,191,0.25);
+  --text:        #cbd5e1;
+  --text-m:      #64748b;
+  --white:       #f8fafc;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--navy);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== ANIMATED BACKGROUND ===== */
+.bg-mesh {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 10%, rgba(13,148,136,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 80%, rgba(217,119,6,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(79,70,229,0.05) 0%, transparent 50%);
+}
+.bg-mesh::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='0.7' fill='rgba(255,255,255,0.04)'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+/* ===== KEYFRAMES ===== */
+@keyframes fadeIn  { from { opacity:0 } to { opacity:1 } }
+@keyframes slideUp { from { opacity:0; transform:translateY(28px) } to { opacity:1; transform:translateY(0) } }
+@keyframes slideIn { from { opacity:0; transform:translateX(-16px) } to { opacity:1; transform:translateX(0) } }
+@keyframes glow    { 0%,100% { opacity:.6 } 50% { opacity:1 } }
+@keyframes shake   {
+  0%,100% { transform:translateX(0) }
+  20%     { transform:translateX(-8px) }
+  40%     { transform:translateX(8px) }
+  60%     { transform:translateX(-5px) }
+  80%     { transform:translateX(5px) }
+}
+@keyframes shimmer {
+  0%   { background-position:-200% center }
+  100% { background-position: 200% center }
+}
+@keyframes spin { to { transform:rotate(360deg) } }
+@keyframes pulse-ring {
+  0%   { box-shadow:0 0 0 0 var(--teal-glow) }
+  70%  { box-shadow:0 0 0 10px transparent }
+  100% { box-shadow:0 0 0 0 transparent }
+}
+
+/* ===== LOGIN ===== */
+#loginPage {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 30% 40%, rgba(13,148,136,0.15) 0%, transparent 55%),
+              radial-gradient(ellipse at 80% 70%, rgba(217,119,6,0.08) 0%, transparent 50%),
+              var(--navy);
+  animation: fadeIn .4s ease;
+}
+
+.login-wrap {
+  width: 400px;
+  animation: slideUp .6s ease .1s both;
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.brand-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 80px; height: 80px;
+  background: linear-gradient(135deg, var(--teal-d), var(--teal-l));
+  border-radius: 24px;
+  font-size: 38px;
+  margin-bottom: 16px;
+  box-shadow: 0 0 40px rgba(45,212,191,0.3);
+  animation: pulse-ring 2.5s ease infinite;
+}
+
+.brand-name {
+  font-family: 'Amiri', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: .5px;
+}
+
+.brand-sub {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-m);
+  margin-top: 4px;
+}
+
+.login-card {
+  background: rgba(12,30,48,0.85);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 32px 64px rgba(0,0,0,0.5);
+}
+
+.login-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--teal-l), var(--gold-l), var(--teal-l), transparent);
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+.form-field { margin-bottom: 18px; }
+.form-field label {
+  display: block;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: var(--text-m);
+  margin-bottom: 8px;
+}
+.form-field input {
+  width: 100%; padding: 13px 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--white);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: all .25s;
+}
+.form-field input:focus {
+  border-color: var(--teal-l);
+  background: rgba(45,212,191,0.07);
+  box-shadow: 0 0 0 3px rgba(45,212,191,0.12);
+}
+.form-field input::placeholder { color: rgba(255,255,255,0.2); }
+
+.btn-login {
+  width: 100%; padding: 15px;
+  background: linear-gradient(135deg, var(--teal-d), var(--teal-l));
+  border: none; border-radius: 12px;
+  color: white; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .5px;
+  cursor: pointer; margin-top: 4px;
+  transition: all .3s;
+  position: relative; overflow: hidden;
+}
+.btn-login::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform .5s;
+}
+.btn-login:hover::after { transform: translateX(100%); }
+.btn-login:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(13,148,136,0.45); }
+.btn-login:active { transform: translateY(0); }
+
+.login-hint {
+  margin-top: 18px; padding: 10px 14px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px; font-size: 12px;
+  color: rgba(255,255,255,0.2); text-align: center;
+}
+
+.shake { animation: shake .35s ease !important; }
+
+/* ===== LAYOUT ===== */
+#appLayout { display: none; min-height: 100vh; position: relative; z-index: 1; }
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  position: fixed; left: 0; top: 0; bottom: 0; width: 258px;
+  background: rgba(7,18,32,0.97);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; z-index: 100;
+}
+
+.sidebar-logo {
+  padding: 24px 20px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px;
+}
+.logo-icon-wrap {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--teal-d), var(--teal-l));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(13,148,136,0.35);
+}
+.logo-texts h2 {
+  font-family: 'Amiri', serif;
+  font-size: 17px; font-weight: 700;
+  color: var(--white); letter-spacing: 1px;
+}
+.logo-texts p { font-size: 11px; color: var(--text-m); margin-top: 1px; }
+
+.sidebar-nav { flex: 1; overflow-y: auto; padding: 14px 12px; }
+
+.nav-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--text-m);
+  padding: 10px 12px 5px; opacity: .55;
+}
+
+.nav-item {
+  display: flex; align-items: center; gap: 11px;
+  padding: 10px 12px; border-radius: 10px;
+  color: var(--text-m); cursor: pointer;
+  transition: all .22s; font-size: 13.5px; font-weight: 500;
+  border: none; background: none; width: 100%; text-align: left;
+  margin-bottom: 2px; position: relative;
+}
+.nav-item::before {
+  content: ''; position: absolute;
+  left: 0; top: 20%; bottom: 20%;
+  width: 3px; background: var(--teal-l);
+  border-radius: 0 3px 3px 0;
+  transform: scaleY(0); transition: transform .2s;
+}
+.nav-item:hover { background: rgba(255,255,255,0.05); color: var(--white); }
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(45,212,191,0.12), rgba(13,148,136,0.06));
+  color: var(--teal-l);
+  border: 1px solid rgba(45,212,191,0.12);
+}
+.nav-item.active::before { transform: scaleY(1); }
+.nav-icon { font-size: 17px; min-width: 22px; text-align: center; }
+
+.nav-badge {
+  margin-left: auto;
+  background: var(--teal-d); color: white;
+  font-size: 10px; font-weight: 700;
+  padding: 2px 7px; border-radius: 20px;
+  display: none;
+}
+.nav-badge.show { display: block; }
+
+.sidebar-footer {
+  padding: 14px 12px;
+  border-top: 1px solid var(--border);
+}
+.btn-logout {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; padding: 10px 12px; border-radius: 10px;
+  background: rgba(225,29,72,0.08);
+  border: 1px solid rgba(225,29,72,0.15);
+  color: var(--ruby-l); cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px; font-weight: 600;
+  transition: all .22s;
+}
+.btn-logout:hover { background: rgba(225,29,72,0.16); transform: translateX(3px); }
+
+/* ===== MAIN ===== */
+.main-content { margin-left: 258px; padding: 28px 32px; min-height: 100vh; }
+
+/* ===== TOPBAR ===== */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 28px; padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.page-title { font-family: 'Amiri', serif; font-size: 26px; color: var(--white); font-weight: 700; }
+.page-sub { font-size: 13px; color: var(--text-m); margin-top: 3px; }
+
+.user-chip {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 8px 14px;
+}
+.user-av {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--teal-d), var(--teal-l));
+  border-radius: 9px; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: white;
+}
+.user-name { font-size: 13px; font-weight: 600; color: var(--white); }
+.user-role { font-size: 11px; color: var(--text-m); }
+
+/* ===== PAGES ===== */
+.page { display: none; animation: slideIn .3s ease; }
+.page.active { display: block; }
+
+/* ===== STAT GRID ===== */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px,1fr));
+  gap: 14px; margin-bottom: 22px;
+}
+.stat-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 20px;
+  display: flex; align-items: center; gap: 14px;
+  transition: all .3s; animation: slideUp .5s ease both;
+  cursor: default;
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-h);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.25), 0 0 0 1px rgba(45,212,191,0.08);
+}
+.stat-icon {
+  width: 50px; height: 50px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.si-teal   { background: rgba(45,212,191,0.12); border: 1px solid rgba(45,212,191,0.2); }
+.si-gold   { background: rgba(251,191,36,0.12);  border: 1px solid rgba(251,191,36,0.2); }
+.si-indigo { background: rgba(129,140,248,0.12); border: 1px solid rgba(129,140,248,0.2); }
+.si-ruby   { background: rgba(251,113,133,0.12); border: 1px solid rgba(251,113,133,0.2); }
+.si-sky    { background: rgba(56,189,248,0.12);  border: 1px solid rgba(56,189,248,0.2); }
+
+.stat-val {
+  font-family: 'Amiri', serif; font-size: 30px;
+  font-weight: 700; color: var(--white); line-height: 1;
+}
+.stat-lbl {
+  font-size: 11px; color: var(--text-m); margin-top: 4px;
+  font-weight: 600; text-transform: uppercase; letter-spacing: .5px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 22px;
+  margin-bottom: 20px; backdrop-filter: blur(10px);
+  transition: border-color .3s;
+}
+.card:hover { border-color: rgba(45,212,191,0.15); }
+
+.section-title {
+  font-family: 'Amiri', serif; font-size: 17px;
+  font-weight: 700; color: var(--white); margin-bottom: 3px;
+}
+.section-desc { font-size: 12.5px; color: var(--text-m); margin-bottom: 16px; }
+
+/* ===== JADWAL SHOLAT DASHBOARD ===== */
+.prayer-grid {
+  display: grid; grid-template-columns: repeat(5,1fr);
+  gap: 12px; margin-top: 16px;
+}
+.prayer-item {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 10px;
+  text-align: center; transition: all .3s; cursor: default;
+}
+.prayer-item:hover, .prayer-item.now {
+  border-color: var(--teal-l);
+  background: linear-gradient(135deg, rgba(45,212,191,0.1), rgba(13,148,136,0.05));
+  box-shadow: 0 4px 20px rgba(45,212,191,0.12);
+}
+.prayer-name { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-m); margin-bottom: 8px; }
+.prayer-time { font-family: 'Amiri', serif; font-size: 22px; font-weight: 700; color: var(--white); }
+.prayer-item.now .prayer-name { color: var(--teal-l); }
+
+/* ===== CLOCK ===== */
+.live-clock {
+  font-family: 'Amiri', serif; font-size: 46px;
+  font-weight: 700; color: var(--white); letter-spacing: 3px;
+  text-align: center; margin: 12px 0 4px;
+  text-shadow: 0 0 40px rgba(45,212,191,0.35);
+}
+.live-date { text-align: center; color: var(--text-m); font-size: 13px; margin-bottom: 18px; letter-spacing: .5px; }
+
+/* ===== TABLE ===== */
+.table-wrapper {
+  overflow-x: auto; border-radius: 12px;
+  border: 1px solid var(--border); margin-top: 18px;
+}
+table { width: 100%; border-collapse: collapse; }
+thead tr { background: rgba(255,255,255,0.04); }
+th {
+  padding: 13px 16px; text-align: left;
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: var(--text-m); border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 13px 16px; font-size: 13.5px;
+  color: var(--text); border-bottom: 1px solid rgba(255,255,255,0.035);
+  transition: background .2s;
+}
+tbody tr:hover td { background: rgba(255,255,255,0.03); }
+tbody tr:last-child td { border-bottom: none; }
+
+/* ===== BADGES ===== */
+.badge {
+  display: inline-block; padding: 3px 10px;
+  border-radius: 20px; font-size: 12px; font-weight: 600;
+}
+.b-teal   { background: rgba(45,212,191,0.12); color: var(--teal-l);   border: 1px solid rgba(45,212,191,0.2); }
+.b-gold   { background: rgba(251,191,36,0.12);  color: var(--gold-l);   border: 1px solid rgba(251,191,36,0.2); }
+.b-indigo { background: rgba(129,140,248,0.12); color: var(--indigo-l); border: 1px solid rgba(129,140,248,0.2); }
+.b-ruby   { background: rgba(251,113,133,0.12); color: var(--ruby-l);   border: 1px solid rgba(251,113,133,0.2); }
+.b-sky    { background: rgba(56,189,248,0.12);  color: #38bdf8;         border: 1px solid rgba(56,189,248,0.2); }
+.b-slate  { background: rgba(148,163,184,0.1);  color: #94a3b8;         border: 1px solid rgba(148,163,184,0.2); }
+.b-green  { background: rgba(74,222,128,0.12);  color: #4ade80;         border: 1px solid rgba(74,222,128,0.2); }
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 20px;
+  background: linear-gradient(135deg, var(--teal-d), var(--teal-l));
+  border: none; border-radius: 10px; color: white;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px; font-weight: 700; cursor: pointer;
+  transition: all .3s; position: relative; overflow: hidden; letter-spacing: .3px;
+}
+.btn-primary::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+  transform: translateX(-100%); transition: transform .45s;
+}
+.btn-primary:hover::after { transform: translateX(100%); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13,148,136,0.4); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-l));
+  box-shadow: none;
+}
+.btn-gold:hover { box-shadow: 0 8px 24px rgba(217,119,6,0.35); }
+
+.action-btn {
+  padding: 5px 13px; border-radius: 7px; border: none;
+  cursor: pointer; font-size: 11.5px; font-weight: 600;
+  font-family: 'Plus Jakarta Sans', sans-serif; transition: all .2s;
+}
+.del { background: rgba(225,29,72,0.12); color: var(--ruby-l); border: 1px solid rgba(225,29,72,0.2); }
+.del:hover { background: rgba(225,29,72,0.22); transform: scale(1.05); }
+.edit { background: rgba(251,191,36,0.12); color: var(--gold-l); border: 1px solid rgba(251,191,36,0.2); }
+.edit:hover { background: rgba(251,191,36,0.22); transform: scale(1.05); }
+
+/* ===== FORM ===== */
+.form-grid { display: grid; gap: 14px; margin-bottom: 16px; }
+.fgrp { display: flex; flex-direction: column; gap: 7px; }
+.fgrp label {
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1.5px; color: var(--text-m);
+}
+.fgrp input, .fgrp select, .fgrp textarea {
+  padding: 11px 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border); border-radius: 10px;
+  color: var(--white); font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; outline: none; transition: all .25s; width: 100%;
+}
+.fgrp textarea { resize: vertical; min-height: 80px; }
+.fgrp input:focus, .fgrp select:focus, .fgrp textarea:focus {
+  border-color: var(--teal-l);
+  background: rgba(45,212,191,0.06);
+  box-shadow: 0 0 0 3px rgba(45,212,191,0.1);
+}
+.fgrp select option { background: var(--navy3); }
+.fgrp input::placeholder, .fgrp textarea::placeholder { color: rgba(255,255,255,0.2); }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);
+  z-index: 998; align-items: center; justify-content: center;
+}
+.modal-overlay.open { display: flex; animation: fadeIn .2s ease; }
+.modal-box {
+  background: #0a1828;
+  border: 1px solid rgba(45,212,191,0.18);
+  border-radius: 20px; padding: 30px;
+  width: 440px; max-width: 95vw; max-height: 90vh; overflow-y: auto;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+  animation: slideUp .3s ease;
+  position: relative;
+}
+.modal-box::before {
+  content: ''; position: absolute;
+  top: 0; left: 40px; right: 40px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--teal-l), transparent);
+}
+.modal-header {
+  display: flex; align-items: center;
+  justify-content: space-between; margin-bottom: 22px;
+}
+.modal-header h3 { font-family: 'Amiri', serif; font-size: 20px; color: var(--white); }
+.modal-close {
+  width: 30px; height: 30px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border); border-radius: 8px;
+  color: var(--text-m); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; transition: all .2s;
+}
+.modal-close:hover { background: rgba(225,29,72,0.15); color: var(--ruby-l); border-color: rgba(225,29,72,0.3); }
+
+/* ===== TAB ROW ===== */
+.tab-row {
+  display: flex; gap: 6px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border); border-radius: 12px; padding: 5px;
+  width: fit-content; margin-bottom: 20px;
+}
+.tab-btn {
+  padding: 8px 18px; border-radius: 8px; border: none;
+  background: transparent; color: var(--text-m);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: all .22s; display: flex; align-items: center; gap: 6px;
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--teal-d), var(--teal-l));
+  color: white; box-shadow: 0 4px 14px rgba(13,148,136,0.35);
+}
+.tab-btn:hover:not(.active) { background: rgba(255,255,255,0.06); color: var(--white); }
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: slideIn .3s ease; }
+
+/* ===== ORG CHART ===== */
+.org-wrapper { overflow-x: auto; padding: 16px 8px 24px; }
+.org-tree { display: flex; flex-direction: column; align-items: center; min-width: max-content; margin: 0 auto; }
+.org-level { display: flex; justify-content: center; gap: 18px; }
+.org-vline { width: 2px; height: 30px; background: linear-gradient(180deg, var(--teal-l), rgba(45,212,191,0.25)); margin: 0 auto; }
+.org-child-col { display: flex; flex-direction: column; align-items: center; }
+.org-child-vline { width: 2px; height: 22px; background: rgba(45,212,191,0.35); }
+
+.org-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(45,212,191,0.18);
+  border-radius: 14px; padding: 14px 18px;
+  text-align: center; min-width: 140px; max-width: 175px;
+  transition: all .3s; cursor: default; position: relative; overflow: hidden;
+}
+.org-card:hover { border-color: var(--teal-l); background: rgba(45,212,191,0.07); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+.org-card.ketua-utama { background: linear-gradient(135deg, rgba(45,212,191,0.14), rgba(13,148,136,0.07)); border-color: var(--teal-l); min-width: 175px; box-shadow: 0 0 30px rgba(45,212,191,0.12); }
+.org-card.wakil { background: linear-gradient(135deg, rgba(251,191,36,0.1), rgba(217,119,6,0.05)); border-color: rgba(251,191,36,0.35); }
+.org-card.seksi { background: rgba(255,255,255,0.025); border-color: rgba(148,163,184,0.18); }
+
+.org-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; font-weight: 800; margin: 0 auto 8px; color: white;
+}
+.av-teal   { background: linear-gradient(135deg, var(--teal-d), var(--teal-l)); }
+.av-gold   { background: linear-gradient(135deg, #b45309, var(--gold-l)); }
+.av-indigo { background: linear-gradient(135deg, #3730a3, var(--indigo-l)); }
+.av-ruby   { background: linear-gradient(135deg, #9f1239, var(--ruby-l)); }
+.av-slate  { background: linear-gradient(135deg, #475569, #94a3b8); }
+
+.org-name { font-size: 12.5px; font-weight: 700; color: var(--white); margin-bottom: 3px; line-height: 1.3; }
+.org-jabatan { font-size: 10.5px; color: var(--text-m); text-transform: uppercase; letter-spacing: .5px; }
+.org-del {
+  position: absolute; top: 6px; right: 6px;
+  width: 20px; height: 20px;
+  background: rgba(225,29,72,0.12); border: 1px solid rgba(225,29,72,0.25);
+  border-radius: 5px; color: var(--ruby-l); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; opacity: 0; transition: opacity .2s; padding: 0;
+}
+.org-card:hover .org-del { opacity: 1; }
+.org-empty { text-align: center; padding: 56px 20px; color: var(--text-m); }
+.org-empty-icon { font-size: 50px; margin-bottom: 10px; opacity: .4; }
+
+/* ===== IMAM KHATIB ===== */
+.ik-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px,1fr)); gap: 14px; }
+.ik-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 20px;
+  position: relative; transition: all .3s; overflow: hidden;
+}
+.ik-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--teal-d), var(--teal-l), var(--gold-l));
+}
+.ik-card:hover { border-color: var(--border-h); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.2); }
+.ik-head { display: flex; align-items: center; gap: 13px; margin-bottom: 13px; }
+.ik-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal-d), var(--teal-l));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 800; color: white; flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(13,148,136,0.3);
+}
+.ik-name { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+.ik-info { display: flex; gap: 6px; align-items: flex-start; margin-bottom: 5px; font-size: 12.5px; color: var(--text-m); }
+.ik-del {
+  position: absolute; top: 14px; right: 14px;
+  width: 26px; height: 26px; border-radius: 8px;
+  background: rgba(225,29,72,0.1); border: 1px solid rgba(225,29,72,0.2);
+  color: var(--ruby-l); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .2s; font-size: 14px; padding: 0;
+}
+.ik-card:hover .ik-del { opacity: 1; }
+
+/* ===== KHATIB CARD ===== */
+.khatib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px,1fr)); gap: 14px; }
+.khatib-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px 20px;
+  position: relative; transition: all .3s;
+}
+.khatib-card:hover { border-color: rgba(251,191,36,0.25); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+.khatib-date { font-family: 'Amiri', serif; font-size: 12.5px; color: var(--text-m); margin-bottom: 7px; }
+.khatib-name { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 3px; }
+.khatib-tema { font-size: 12.5px; color: var(--text-m); font-style: italic; margin-bottom: 10px; }
+.khatib-del {
+  position: absolute; top: 12px; right: 12px;
+  width: 26px; height: 26px; border-radius: 7px;
+  background: rgba(225,29,72,0.1); border: 1px solid rgba(225,29,72,0.2);
+  color: var(--ruby-l); cursor: pointer; display: flex;
+  align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .2s; font-size: 14px; padding: 0;
+}
+.khatib-card:hover .khatib-del { opacity: 1; }
+
+.st-Terjadwal { background: rgba(45,212,191,0.12); color: var(--teal-l); border: 1px solid rgba(45,212,191,0.22); padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.st-Selesai   { background: rgba(148,163,184,0.1); color: #94a3b8; border: 1px solid rgba(148,163,184,0.2); padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.st-Diganti   { background: rgba(225,29,72,0.12); color: var(--ruby-l); border: 1px solid rgba(225,29,72,0.22); padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+
+/* ===== KAJIAN CARD ===== */
+.kajian-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px,1fr)); gap: 14px; }
+.kajian-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 20px;
+  position: relative; transition: all .3s; overflow: hidden;
+}
+.kajian-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--indigo), var(--indigo-l), var(--teal-l));
+}
+.kajian-card:hover { border-color: rgba(129,140,248,0.3); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
+.kajian-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.kajian-title { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 4px; line-height: 1.35; flex: 1; padding-right: 8px; }
+.kajian-pemateri { font-size: 12.5px; color: var(--text-m); margin-bottom: 10px; }
+.kajian-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.kajian-meta span { display: flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--text-m); }
+.kajian-del {
+  width: 26px; height: 26px; border-radius: 7px;
+  background: rgba(225,29,72,0.1); border: 1px solid rgba(225,29,72,0.2);
+  color: var(--ruby-l); cursor: pointer; display: flex;
+  align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .2s; font-size: 14px; padding: 0; flex-shrink: 0;
+}
+.kajian-card:hover .kajian-del { opacity: 1; }
+
+.jenis-Rutin      { background: rgba(45,212,191,0.12); color: var(--teal-l); border: 1px solid rgba(45,212,191,0.22); padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.jenis-Mingguan   { background: rgba(251,191,36,0.12); color: var(--gold-l); border: 1px solid rgba(251,191,36,0.22); padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.jenis-Bulanan    { background: rgba(129,140,248,0.12); color: var(--indigo-l); border: 1px solid rgba(129,140,248,0.22); padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.jenis-Insidental { background: rgba(251,113,133,0.12); color: var(--ruby-l); border: 1px solid rgba(251,113,133,0.22); padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+
+/* ===== JADWAL SHOLAT PAGE ===== */
+.jadwal-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 14px; margin-bottom: 18px; }
+
+/* ===== EMPTY STATE ===== */
+.empty-state { text-align: center; padding: 44px 20px; color: var(--text-m); }
+.empty-icon { font-size: 46px; margin-bottom: 12px; opacity: .45; }
+.empty-state p { font-size: 13.5px; }
+
+/* ===== TOPBAR ACTIONS ===== */
+.page-actions { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+
+/* ===== TOAST ===== */
+#toast {
+  position: fixed; bottom: 28px; right: 28px;
+  background: rgba(13,148,136,0.95); color: white;
+  padding: 13px 20px; border-radius: 12px;
+  font-size: 14px; font-weight: 600;
+  z-index: 9999; pointer-events: none;
+  transform: translateY(80px); opacity: 0;
+  transition: all .4s cubic-bezier(.34,1.56,.64,1);
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+}
+#toast.show { transform: translateY(0); opacity: 1; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.16); }
+
+/* ===== INFO BANNER ===== */
+.info-banner {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; border-radius: 10px;
+  background: rgba(45,212,191,0.06); border: 1px solid rgba(45,212,191,0.18);
+  margin-bottom: 16px; font-size: 13px; color: var(--text-m);
+}
+</style>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+
+<!-- ===== LOGIN ===== -->
+<div id="loginPage">
+  <div class="login-wrap">
+    <div class="login-brand">
+      <div class="brand-icon">🕌</div>
+      <div class="brand-name">Masjid Nurul Taqwa</div>
+      <div class="brand-sub">Sistem Informasi Manajemen</div>
+    </div>
+    <div class="login-card">
+      <div class="form-field">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Masukkan username" autocomplete="off">
+      </div>
+      <div class="form-field">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Masukkan password">
+      </div>
+      <button class="btn-login" onclick="login()">✦ Masuk ke SIMAS</button>
+      <div class="login-hint" id="loginHint">Default: <strong>admin</strong> / <strong>admin123</strong> &nbsp;•&nbsp; Multi User Aktif</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP LAYOUT ===== -->
+<div id="appLayout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon-wrap">🕌</div>
+      <div class="logo-texts">
+        <h2>SIMAS</h2>
+        <p>Masjid Nurul Taqwa</p>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Menu Utama</div>
+      <button class="nav-item active" onclick="showPage('dashboard', this)">
+        <span class="nav-icon">🏠</span> Dashboard
+      </button>
+      <button class="nav-item" onclick="showPage('jamaah', this)">
+        <span class="nav-icon">👥</span> Data Jamaah
+      </button>
+      <button class="nav-item" onclick="showPage('pengurus', this)">
+        <span class="nav-icon">👤</span> Pengurus
+      </button>
+
+      <div class="nav-label" style="margin-top:8px">Ibadah & Kajian</div>
+      <button class="nav-item" onclick="showPage('jadwal', this)">
+        <span class="nav-icon">🕐</span> Jadwal Sholat
+      </button>
+      <button class="nav-item" onclick="showPage('imamkhatib', this)">
+        <span class="nav-icon">🎙️</span> Imam & Khatib
+      </button>
+      <button class="nav-item" onclick="showPage('kajian', this)">
+        <span class="nav-icon">📖</span> Jadwal Kajian
+        <span class="nav-badge" id="kajianBadge">0</span>
+      </button>
+
+      <div class="nav-label" style="margin-top:8px">Admin</div>
+      <button class="nav-item" id="navManajemenUser" onclick="showPage('manajemenuser', this)" style="display:none">
+        <span class="nav-icon">🔑</span> Manajemen User
+      </button>
+
+      <div class="nav-label" style="margin-top:8px">Operasional</div>
+      <button class="nav-item" onclick="showPage('kegiatan', this)">
+        <span class="nav-icon">📅</span> Kegiatan
+      </button>
+      <button class="nav-item" onclick="showPage('inventaris', this)">
+        <span class="nav-icon">📦</span> Inventaris
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="logout()">
+        <span>🚪</span> Keluar
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-content">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div>
+        <div class="page-title" id="pageTitle">Dashboard</div>
+        <div class="page-sub" id="pageSubtitle">Selamat datang di SIMAS Masjid Nurul Taqwa</div>
+      </div>
+      <div class="user-chip">
+        <div class="user-av">A</div>
+        <div>
+          <div class="user-name">Admin</div>
+          <div class="user-role">Administrator</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="page-dashboard" class="page active">
+      <div class="stat-grid">
+        <div class="stat-card" style="animation-delay:.05s">
+          <div class="stat-icon si-teal">👥</div>
+          <div><div class="stat-val" id="totalJamaah">0</div><div class="stat-lbl">Total Jamaah</div></div>
+        </div>
+        <div class="stat-card" style="animation-delay:.1s">
+          <div class="stat-icon si-gold">👤</div>
+          <div><div class="stat-val" id="totalPengurus">0</div><div class="stat-lbl">Pengurus</div></div>
+        </div>
+        <div class="stat-card" style="animation-delay:.15s">
+          <div class="stat-icon si-indigo">📖</div>
+          <div><div class="stat-val" id="totalKajian">0</div><div class="stat-lbl">Kajian</div></div>
+        </div>
+        <div class="stat-card" style="animation-delay:.2s">
+          <div class="stat-icon si-sky">📅</div>
+          <div><div class="stat-val" id="totalKegiatan">0</div><div class="stat-lbl">Kegiatan</div></div>
+        </div>
+        <div class="stat-card" style="animation-delay:.25s">
+          <div class="stat-icon si-ruby">📦</div>
+          <div><div class="stat-val" id="totalInventaris">0</div><div class="stat-lbl">Inventaris</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="live-clock" id="liveClock">--:--:--</div>
+        <div class="live-date" id="liveDate">--</div>
+        <div class="section-title">Jadwal Sholat Hari Ini</div>
+        <div class="section-desc">Waktu sholat yang telah disetting untuk masjid</div>
+        <div class="prayer-grid" id="jadwalDashboard">
+          <div class="prayer-item"><div class="prayer-name">Subuh</div><div class="prayer-time" id="dSubuh">--:--</div></div>
+          <div class="prayer-item"><div class="prayer-name">Dzuhur</div><div class="prayer-time" id="dDzuhur">--:--</div></div>
+          <div class="prayer-item"><div class="prayer-name">Ashar</div><div class="prayer-time" id="dAshar">--:--</div></div>
+          <div class="prayer-item"><div class="prayer-name">Maghrib</div><div class="prayer-time" id="dMaghrib">--:--</div></div>
+          <div class="prayer-item"><div class="prayer-name">Isya</div><div class="prayer-time" id="dIsya">--:--</div></div>
+        </div>
+      </div>
+
+      <!-- Kajian Mendatang di Dashboard -->
+      <div class="card">
+        <div class="section-title">📖 Kajian Mendatang</div>
+        <div class="section-desc">Agenda kajian yang akan datang</div>
+        <div id="dashKajian">
+          <div class="empty-state"><div class="empty-icon">📖</div><p>Belum ada jadwal kajian</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JAMAAH -->
+    <div id="page-jamaah" class="page">
+      <div class="page-actions">
+        <div></div>
+        <button class="btn-primary" onclick="openModal('modalJamaah')">＋ Tambah Jamaah</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>#</th><th>Nama Lengkap</th><th>Alamat</th><th>Aksi</th></tr></thead>
+          <tbody id="jamaahTable"><tr><td colspan="4"><div class="empty-state"><div class="empty-icon">👥</div><p>Belum ada data jamaah</p></div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PENGURUS -->
+    <div id="page-pengurus" class="page">
+      <div class="page-actions">
+        <div class="tab-row">
+          <button class="tab-btn active" id="tabDaftarBtn" onclick="switchTab('daftar')">📋 Daftar</button>
+          <button class="tab-btn" id="tabKerangkaBtn" onclick="switchTab('kerangka')">🏛️ Struktur</button>
+        </div>
+        <button class="btn-primary" onclick="openModal('modalPengurus')">＋ Tambah Pengurus</button>
+      </div>
+      <div id="tabDaftar" class="tab-content active">
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>#</th><th>Nama</th><th>Jabatan</th><th>Aksi</th></tr></thead>
+            <tbody id="pengurusTable"><tr><td colspan="4"><div class="empty-state"><div class="empty-icon">👤</div><p>Belum ada data pengurus</p></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="tabKerangka" class="tab-content">
+        <div class="info-banner">
+          <span style="font-size:18px">💡</span>
+          <p>Struktur otomatis dibuat berdasarkan jabatan. <strong style="color:var(--teal-l)">Ketua</strong> di puncak, <strong style="color:var(--gold-l)">Wakil</strong> di bawahnya, lalu seksi lainnya.</p>
+        </div>
+        <div class="card" style="overflow:hidden;padding:18px">
+          <div class="org-wrapper" id="orgChartContainer">
+            <div class="org-empty"><div class="org-empty-icon">🏛️</div><p>Belum ada data pengurus</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JADWAL SHOLAT -->
+    <div id="page-jadwal" class="page">
+      <div class="card">
+        <div class="section-title">Atur Waktu Sholat</div>
+        <div class="section-desc">Sesuaikan waktu sholat untuk masjid ini</div>
+        <div class="jadwal-form-grid">
+          <div class="fgrp"><label>🌅 Subuh</label><input type="time" id="subuh"></div>
+          <div class="fgrp"><label>☀️ Dzuhur</label><input type="time" id="dzuhur"></div>
+          <div class="fgrp"><label>🌤️ Ashar</label><input type="time" id="ashar"></div>
+          <div class="fgrp"><label>🌇 Maghrib</label><input type="time" id="maghrib"></div>
+          <div class="fgrp"><label>🌙 Isya</label><input type="time" id="isya"></div>
+        </div>
+        <button class="btn-primary" onclick="simpanJadwal()">💾 Simpan Jadwal</button>
+      </div>
+    </div>
+
+    <!-- IMAM & KHATIB -->
+    <div id="page-imamkhatib" class="page">
+      <div class="tab-row" style="margin-bottom:20px">
+        <button class="tab-btn active" id="ikTab1Btn" onclick="switchIKTab('profil')">👤 Profil</button>
+        <button class="tab-btn" id="ikTab2Btn" onclick="switchIKTab('jadwalimam')">🕌 Imam Harian</button>
+        <button class="tab-btn" id="ikTab3Btn" onclick="switchIKTab('jadwalkhatib')">🎙️ Khatib Jumat</button>
+      </div>
+
+      <div id="ikTabProfil" class="tab-content active">
+        <div class="page-actions"><div></div><button class="btn-primary" onclick="openModal('modalTambahIK')">＋ Tambah Profil</button></div>
+        <div class="ik-grid" id="ikProfilGrid">
+          <div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🎙️</div><p>Belum ada data Imam & Khatib</p></div>
+        </div>
+      </div>
+
+      <div id="ikTabJadwalImam" class="tab-content">
+        <div class="page-actions">
+          <div>
+            <div class="section-title">Jadwal Imam Harian</div>
+            <div class="section-desc">Atur imam untuk setiap waktu sholat per hari</div>
+          </div>
+          <button class="btn-primary" onclick="openModal('modalJadwalImam')">＋ Tambah Jadwal</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>Hari</th><th>Subuh</th><th>Dzuhur</th><th>Ashar</th><th>Maghrib</th><th>Isya</th><th>Aksi</th></tr></thead>
+            <tbody id="jadwalImamTable"><tr><td colspan="7"><div class="empty-state"><div class="empty-icon">🕌</div><p>Belum ada jadwal imam</p></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="ikTabJadwalKhatib" class="tab-content">
+        <div class="page-actions">
+          <div>
+            <div class="section-title">Jadwal Khatib Jumat</div>
+            <div class="section-desc">Giliran khatib untuk khutbah Jumat</div>
+          </div>
+          <button class="btn-primary" onclick="openModal('modalJadwalKhatib')">＋ Tambah Jadwal</button>
+        </div>
+        <div class="khatib-grid" id="khatibCardGrid">
+          <div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">📅</div><p>Belum ada jadwal khatib</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== JADWAL KAJIAN ===== -->
+    <div id="page-kajian" class="page">
+      <div class="page-actions">
+        <div class="tab-row">
+          <button class="tab-btn active" id="kajTab1Btn" onclick="switchKajianTab('daftar')">📋 Daftar Kajian</button>
+          <button class="tab-btn" id="kajTab2Btn" onclick="switchKajianTab('kalender')">📅 Kalender</button>
+        </div>
+        <button class="btn-primary" onclick="openModal('modalKajian')">＋ Tambah Kajian</button>
+      </div>
+
+      <!-- TAB DAFTAR KAJIAN -->
+      <div id="kajTabDaftar" class="tab-content active">
+        <!-- Filter bar -->
+        <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="tab-btn active" id="filterAll" onclick="filterKajian('semua',this)" style="padding:6px 14px;border-radius:8px;font-size:12px">Semua</button>
+            <button class="tab-btn" id="filterAktif" onclick="filterKajian('Aktif',this)" style="padding:6px 14px;border-radius:8px;font-size:12px">✅ Aktif</button>
+            <button class="tab-btn" id="filterSelesai" onclick="filterKajian('Selesai',this)" style="padding:6px 14px;border-radius:8px;font-size:12px">✔ Selesai</button>
+          </div>
+          <input type="text" id="searchKajian" placeholder="🔍 Cari kajian..." oninput="renderKajian()"
+            style="padding:7px 13px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;color:var(--white);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;outline:none;width:200px;transition:all .25s"
+            onfocus="this.style.borderColor='var(--teal-l)'" onblur="this.style.borderColor='var(--border)'">
+        </div>
+
+        <div class="kajian-grid" id="kajianGrid">
+          <div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">📖</div><p>Belum ada jadwal kajian</p></div>
+        </div>
+      </div>
+
+      <!-- TAB KALENDER -->
+      <div id="kajTabKalender" class="tab-content">
+        <div class="card" style="padding:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <button onclick="prevMonth()" style="background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:18px;padding:4px 12px;cursor:pointer;transition:all .2s" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">‹</button>
+            <div style="font-family:'Amiri',serif;font-size:20px;color:var(--white);font-weight:700" id="calTitle">--</div>
+            <button onclick="nextMonth()" style="background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:18px;padding:4px 12px;cursor:pointer;transition:all .2s" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">›</button>
+          </div>
+          <div id="calGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center"></div>
+        </div>
+        <div id="calDetail" style="margin-top:14px"></div>
+      </div>
+    </div>
+
+    <!-- KEGIATAN -->
+    <div id="page-kegiatan" class="page">
+      <div class="page-actions">
+        <div></div>
+        <button class="btn-primary" onclick="openModal('modalKegiatan')">＋ Tambah Kegiatan</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>#</th><th>Nama Kegiatan</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+          <tbody id="kegiatanTable"><tr><td colspan="4"><div class="empty-state"><div class="empty-icon">📅</div><p>Belum ada data kegiatan</p></div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- INVENTARIS -->
+    <div id="page-inventaris" class="page">
+      <div class="page-actions">
+        <div></div>
+        <button class="btn-primary" onclick="openModal('modalInventaris')">＋ Tambah Inventaris</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>#</th><th>Nama Barang</th><th>Jumlah</th><th>Kondisi</th><th>Aksi</th></tr></thead>
+          <tbody id="inventarisTable"><tr><td colspan="5"><div class="empty-state"><div class="empty-icon">📦</div><p>Belum ada data inventaris</p></div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MANAJEMEN USER -->
+    <div id="page-manajemenuser" class="page">
+      <div class="page-actions">
+        <div>
+          <div class="section-title">👥 Manajemen User</div>
+          <div class="section-desc">Kelola akun pengguna SIMAS</div>
+        </div>
+        <button class="btn-primary" onclick="openModal('modalTambahUser')">＋ Tambah User</button>
+      </div>
+      <div class="card">
+        <div class="info-banner">🔐 Hanya Administrator yang dapat mengelola akun pengguna. Data setiap user tersimpan secara terpisah.</div>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>#</th><th>Nama Lengkap</th><th>Username</th><th>Role</th><th>Aksi</th></tr></thead>
+            <tbody id="userTable"><tr><td colspan="5"><div class="empty-state"><div class="empty-icon">👤</div><p>Belum ada user</p></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+</div><!-- /appLayout -->
+
+<!-- ===== MODALS ===== -->
+
+<!-- JAMAAH -->
+<div class="modal-overlay" id="modalJamaah">
+  <div class="modal-box">
+    <div class="modal-header"><h3>👥 Tambah Jamaah</h3><button class="modal-close" onclick="closeModal('modalJamaah')">×</button></div>
+    <div class="form-grid">
+      <div class="fgrp"><label>Nama Lengkap</label><input type="text" id="inpNama" placeholder="Nama lengkap jamaah"></div>
+      <div class="fgrp"><label>Alamat</label><input type="text" id="inpAlamat" placeholder="Alamat lengkap"></div>
+    </div>
+    <button class="btn-primary" onclick="tambahJamaah()" style="width:100%;justify-content:center">Simpan Data</button>
+  </div>
+</div>
+
+<!-- PENGURUS -->
+<div class="modal-overlay" id="modalPengurus">
+  <div class="modal-box">
+    <div class="modal-header"><h3>👤 Tambah Pengurus</h3><button class="modal-close" onclick="closeModal('modalPengurus')">×</button></div>
+    <div class="form-grid">
+      <div class="fgrp"><label>Nama Lengkap</label><input type="text" id="inpNamaPengurus" placeholder="Nama pengurus"></div>
+      <div class="fgrp"><label>Jabatan</label><input type="text" id="inpJabatan" placeholder="Contoh: Ketua Umum, Wakil Ketua..."></div>
+      <div class="fgrp"><label>No. HP (opsional)</label><input type="text" id="inpNoHp" placeholder="08xxxxxxxxxx"></div>
+      <div class="fgrp"><label>Periode</label><input type="text" id="inpPeriode" placeholder="Contoh: 2024 - 2026"></div>
+    </div>
+    <button class="btn-primary" onclick="tambahPengurus()" style="width:100%;justify-content:center">Simpan Data</button>
+  </div>
+</div>
+
+<!-- KEGIATAN -->
+<div class="modal-overlay" id="modalKegiatan">
+  <div class="modal-box">
+    <div class="modal-header"><h3>📅 Tambah Kegiatan</h3><button class="modal-close" onclick="closeModal('modalKegiatan')">×</button></div>
+    <div class="form-grid">
+      <div class="fgrp"><label>Nama Kegiatan</label><input type="text" id="inpKegiatan" placeholder="Nama kegiatan"></div>
+      <div class="fgrp"><label>Tanggal</label><input type="date" id="inpTanggal"></div>
+    </div>
+    <button class="btn-primary" onclick="tambahKegiatan()" style="width:100%;justify-content:center">Simpan Data</button>
+  </div>
+</div>
+
+<!-- INVENTARIS -->
+<div class="modal-overlay" id="modalInventaris">
+  <div class="modal-box">
+    <div class="modal-header"><h3>📦 Tambah Inventaris</h3><button class="modal-close" onclick="closeModal('modalInventaris')">×</button></div>
+    <div class="form-grid">
+      <div class="fgrp"><label>Nama Barang</label><input type="text" id="inpBarang" placeholder="Nama barang"></div>
+      <div class="fgrp"><label>Jumlah</label><input type="number" id="inpJumlah" placeholder="0" min="0"></div>
+      <div class="fgrp"><label>Kondisi</label>
+        <select id="inpKondisi">
+          <option value="Baik">Baik</option>
+          <option value="Sedang">Sedang</option>
+          <option value="Rusak">Rusak</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="tambahInventaris()" style="width:100%;justify-content:center">Simpan Data</button>
+  </div>
+</div>
+
+<!-- PROFIL IMAM/KHATIB -->
+<div class="modal-overlay" id="modalTambahIK">
+  <div class="modal-box" style="width:460px">
+    <div class="modal-header"><h3>🎙️ Tambah Profil Imam / Khatib</h3><button class="modal-close" onclick="closeModal('modalTambahIK')">×</button></div>
+    <div class="form-grid" style="grid-template-columns:1fr 1fr">
+      <div class="fgrp" style="grid-column:1/-1"><label>Nama Lengkap</label><input type="text" id="ikNama" placeholder="Nama imam / khatib"></div>
+      <div class="fgrp"><label>Peran</label>
+        <select id="ikPeran">
+          <option value="Imam &amp; Khatib">Imam & Khatib</option>
+          <option value="Imam">Imam</option>
+          <option value="Khatib">Khatib</option>
+        </select>
+      </div>
+      <div class="fgrp"><label>No. HP</label><input type="text" id="ikHp" placeholder="08xxxxxxxxxx"></div>
+      <div class="fgrp" style="grid-column:1/-1"><label>Pendidikan / Riwayat</label><input type="text" id="ikRiwayat" placeholder="Contoh: Lulusan Pondok Pesantren Al-Falah"></div>
+      <div class="fgrp" style="grid-column:1/-1"><label>Spesialisasi / Catatan</label><input type="text" id="ikCatatan" placeholder="Contoh: Imam Rawatib, Khatib Tetap..."></div>
+    </div>
+    <button class="btn-primary" onclick="tambahProfilIK()" style="width:100%;justify-content:center">Simpan Profil</button>
+  </div>
+</div>
+
+<!-- JADWAL IMAM -->
+<div class="modal-overlay" id="modalJadwalImam">
+  <div class="modal-box" style="width:500px">
+    <div class="modal-header"><h3>🕌 Tambah Jadwal Imam Harian</h3><button class="modal-close" onclick="closeModal('modalJadwalImam')">×</button></div>
+    <div class="fgrp" style="margin-bottom:14px"><label>Hari</label>
+      <select id="jiHari">
+        <option>Senin</option><option>Selasa</option><option>Rabu</option>
+        <option>Kamis</option><option>Jumat</option><option>Sabtu</option><option>Minggu</option>
+      </select>
+    </div>
+    <div class="form-grid" style="grid-template-columns:1fr 1fr;margin-bottom:16px">
+      <div class="fgrp"><label>🌅 Imam Subuh</label><input type="text" id="jiSubuh" placeholder="Nama imam"></div>
+      <div class="fgrp"><label>☀️ Imam Dzuhur</label><input type="text" id="jiDzuhur" placeholder="Nama imam"></div>
+      <div class="fgrp"><label>🌤️ Imam Ashar</label><input type="text" id="jiAshar" placeholder="Nama imam"></div>
+      <div class="fgrp"><label>🌇 Imam Maghrib</label><input type="text" id="jiMaghrib" placeholder="Nama imam"></div>
+      <div class="fgrp" style="grid-column:1/-1"><label>🌙 Imam Isya</label><input type="text" id="jiIsya" placeholder="Nama imam"></div>
+    </div>
+    <button class="btn-primary" onclick="tambahJadwalImam()" style="width:100%;justify-content:center">Simpan Jadwal</button>
+  </div>
+</div>
+
+<!-- JADWAL KHATIB -->
+<div class="modal-overlay" id="modalJadwalKhatib">
+  <div class="modal-box">
+    <div class="modal-header"><h3>🎙️ Tambah Jadwal Khatib Jumat</h3><button class="modal-close" onclick="closeModal('modalJadwalKhatib')">×</button></div>
+    <div class="form-grid">
+      <div class="fgrp"><label>Tanggal Jumat</label><input type="date" id="jkTanggal"></div>
+      <div class="fgrp"><label>Nama Khatib</label><input type="text" id="jkNama" placeholder="Nama khatib"></div>
+      <div class="fgrp"><label>Tema / Judul Khutbah</label><input type="text" id="jkTema" placeholder="Contoh: Pentingnya Silaturahmi"></div>
+      <div class="fgrp"><label>Status</label>
+        <select id="jkStatus">
+          <option value="Terjadwal">Terjadwal</option>
+          <option value="Selesai">Selesai</option>
+          <option value="Diganti">Diganti</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="tambahJadwalKhatib()" style="width:100%;justify-content:center">Simpan Jadwal</button>
+  </div>
+</div>
+
+<!-- ===== MODAL KAJIAN ===== -->
+<div class="modal-overlay" id="modalKajian">
+  <div class="modal-box" style="width:500px">
+    <div class="modal-header"><h3>📖 Tambah Jadwal Kajian</h3><button class="modal-close" onclick="closeModal('modalKajian')">×</button></div>
+    <div class="form-grid">
+      <div class="fgrp"><label>Nama / Judul Kajian</label><input type="text" id="kjJudul" placeholder="Contoh: Kajian Tafsir Al-Quran"></div>
+      <div class="fgrp"><label>Pemateri / Ustadz</label><input type="text" id="kjPemateri" placeholder="Nama ustadz / pemateri"></div>
+      <div class="fgrp"><label>Tema Kajian</label><input type="text" id="kjTema" placeholder="Contoh: Bab Sholat, Fiqih Muamalah..."></div>
+    </div>
+    <div class="form-grid" style="grid-template-columns:1fr 1fr">
+      <div class="fgrp"><label>Tanggal</label><input type="date" id="kjTanggal"></div>
+      <div class="fgrp"><label>Waktu Mulai</label><input type="time" id="kjWaktu"></div>
+      <div class="fgrp"><label>Tempat</label><input type="text" id="kjTempat" placeholder="Contoh: Aula Utama Masjid"></div>
+      <div class="fgrp"><label>Jenis Kajian</label>
+        <select id="kjJenis">
+          <option value="Rutin">Rutin</option>
+          <option value="Mingguan">Mingguan</option>
+          <option value="Bulanan">Bulanan</option>
+          <option value="Insidental">Insidental</option>
+        </select>
+      </div>
+    </div>
+    <div class="fgrp" style="margin-bottom:16px">
+      <label>Status</label>
+      <select id="kjStatus">
+        <option value="Aktif">Aktif</option>
+        <option value="Selesai">Selesai</option>
+        <option value="Ditunda">Ditunda</option>
+        <option value="Dibatalkan">Dibatalkan</option>
+      </select>
+    </div>
+    <div class="fgrp" style="margin-bottom:18px">
+      <label>Keterangan (opsional)</label>
+      <textarea id="kjKeterangan" placeholder="Informasi tambahan tentang kajian ini..."></textarea>
+    </div>
+    <button class="btn-primary" onclick="tambahKajian()" style="width:100%;justify-content:center">💾 Simpan Kajian</button>
+  </div>
+</div>
+
+<!-- TAMBAH USER -->
+<div class="modal-overlay" id="modalTambahUser">
+  <div class="modal-box" style="width:440px">
+    <div class="modal-header"><h3>🔑 Tambah User Baru</h3><button class="modal-close" onclick="closeModal('modalTambahUser')">×</button></div>
+    <div class="form-grid">
+      <div class="fgrp"><label>Nama Lengkap</label><input type="text" id="uNama" placeholder="Nama lengkap pengguna"></div>
+      <div class="fgrp"><label>Username</label><input type="text" id="uUsername" placeholder="Huruf kecil, tanpa spasi" autocomplete="off"></div>
+      <div class="fgrp"><label>Password</label><input type="password" id="uPassword" placeholder="Minimal 4 karakter" autocomplete="new-password"></div>
+      <div class="fgrp"><label>Role</label>
+        <select id="uRole">
+          <option value="Admin">Admin</option>
+          <option value="Pengurus">Pengurus</option>
+          <option value="Operator">Operator</option>
+          <option value="Viewer">Viewer</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="tambahUser()" style="width:100%;justify-content:center">💾 Simpan User</button>
+  </div>
+</div>
+
+<!-- MODAL GANTI PASSWORD -->
+<div class="modal-overlay" id="modalGantiPassword">
+  <div class="modal-box" style="width:400px">
+    <div class="modal-header"><h3>🔒 Ganti Password</h3><button class="modal-close" onclick="closeModal('modalGantiPassword')">×</button></div>
+    <input type="hidden" id="gpUsername">
+    <div class="form-grid">
+      <div class="fgrp"><label>Password Baru</label><input type="password" id="gpPassword" placeholder="Minimal 4 karakter"></div>
+      <div class="fgrp"><label>Konfirmasi Password</label><input type="password" id="gpKonfirmasi" placeholder="Ulangi password baru"></div>
+    </div>
+    <button class="btn-primary" onclick="simpanGantiPassword()" style="width:100%;justify-content:center">✅ Simpan Password</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ===== DATA (loaded per-user after login) =====
+let jamaahData     = [];
+let pengurusData   = [];
+let kegiatanData   = [];
+let inventarisData = [];
+let jadwalData     = {};
+let ikData         = [];
+let jadwalImamData = [];
+let jadwalKhatibData = [];
+let kajianData     = [];
+
+let kajianFilter = 'semua';
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+
+// ===== AUTH & USER MANAGEMENT =====
+
+const DEFAULT_USERS = [
+  { nama: 'Administrator', username: 'admin', password: 'admin123', role: 'Admin' }
+];
+
+function getUsers() {
+  const stored = localStorage.getItem('simasUsers');
+  if (!stored) {
+    localStorage.setItem('simasUsers', JSON.stringify(DEFAULT_USERS));
+    return DEFAULT_USERS;
+  }
+  return JSON.parse(stored);
+}
+
+function saveUsers(users) {
+  localStorage.setItem('simasUsers', JSON.stringify(users));
+}
+
+// Prefix data keys per user
+function userKey(key) {
+  const cu = JSON.parse(localStorage.getItem('currentUser') || 'null');
+  if (!cu) return key;
+  return `${cu.username}_${key}`;
+}
+
+function loadUserData() {
+  jamaahData       = JSON.parse(localStorage.getItem(userKey('jamaah')))       || [];
+  pengurusData     = JSON.parse(localStorage.getItem(userKey('pengurus')))     || [];
+  kegiatanData     = JSON.parse(localStorage.getItem(userKey('kegiatan')))     || [];
+  inventarisData   = JSON.parse(localStorage.getItem(userKey('inventaris')))   || [];
+  jadwalData       = JSON.parse(localStorage.getItem(userKey('jadwal')))       || {};
+  ikData           = JSON.parse(localStorage.getItem(userKey('imamKhatib')))   || [];
+  jadwalImamData   = JSON.parse(localStorage.getItem(userKey('jadwalImam')))   || [];
+  jadwalKhatibData = JSON.parse(localStorage.getItem(userKey('jadwalKhatib'))) || [];
+  kajianData       = JSON.parse(localStorage.getItem(userKey('kajian')))       || [];
+}
+
+function login() {
+  const u = document.getElementById('username').value.trim();
+  const p = document.getElementById('password').value;
+  const users = getUsers();
+  const found = users.find(x => x.username === u && x.password === p);
+  if (found) {
+    localStorage.setItem('currentUser', JSON.stringify(found));
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('appLayout').style.display = 'block';
+    document.querySelector('.user-av').innerText = found.nama.charAt(0).toUpperCase();
+    document.querySelector('.user-name').innerText = found.nama;
+    document.querySelector('.user-role').innerText = found.role;
+    // Show admin nav only for Admin role
+    document.getElementById('navManajemenUser').style.display = found.role === 'Admin' ? 'flex' : 'none';
+    loadUserData();
+    renderAll();
+    startClock();
+  } else {
+    const c = document.querySelector('.login-card');
+    c.classList.remove('shake');
+    void c.offsetWidth;
+    c.classList.add('shake');
+    showToast('❌ Username atau password salah', true);
+  }
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && document.getElementById('loginPage').style.display !== 'none') login(); });
+
+function logout() {
+  localStorage.removeItem('currentUser');
+  location.reload();
+}
+
+// ===== TAMBAH USER =====
+function tambahUser() {
+  const nama = document.getElementById('uNama').value.trim();
+  const username = document.getElementById('uUsername').value.trim().toLowerCase().replace(/\s+/g, '');
+  const password = document.getElementById('uPassword').value;
+  const role = document.getElementById('uRole').value;
+
+  if (!nama || !username || !password) { showToast('⚠️ Semua field wajib diisi', true); return; }
+  if (password.length < 4) { showToast('⚠️ Password minimal 4 karakter', true); return; }
+
+  const users = getUsers();
+  if (users.find(u => u.username === username)) { showToast('⚠️ Username sudah digunakan', true); return; }
+
+  users.push({ nama, username, password, role });
+  saveUsers(users);
+  closeModal('modalTambahUser');
+  ['uNama','uUsername','uPassword'].forEach(id => document.getElementById(id).value = '');
+  renderUserTable();
+  showToast('✅ User berhasil ditambahkan');
+}
+
+function hapusUser(username) {
+  const cu = JSON.parse(localStorage.getItem('currentUser') || 'null');
+  if (cu && cu.username === username) { showToast('⚠️ Tidak dapat menghapus user aktif', true); return; }
+  if (username === 'admin') { showToast('⚠️ User admin tidak dapat dihapus', true); return; }
+  let users = getUsers();
+  users = users.filter(u => u.username !== username);
+  saveUsers(users);
+  renderUserTable();
+  showToast('🗑️ User berhasil dihapus');
+}
+
+function bukaGantiPassword(username) {
+  document.getElementById('gpUsername').value = username;
+  document.getElementById('gpPassword').value = '';
+  document.getElementById('gpKonfirmasi').value = '';
+  openModal('modalGantiPassword');
+}
+
+function simpanGantiPassword() {
+  const username = document.getElementById('gpUsername').value;
+  const pw = document.getElementById('gpPassword').value;
+  const kf = document.getElementById('gpKonfirmasi').value;
+  if (pw.length < 4) { showToast('⚠️ Password minimal 4 karakter', true); return; }
+  if (pw !== kf) { showToast('⚠️ Konfirmasi password tidak cocok', true); return; }
+  const users = getUsers();
+  const idx = users.findIndex(u => u.username === username);
+  if (idx >= 0) { users[idx].password = pw; saveUsers(users); }
+  closeModal('modalGantiPassword');
+  showToast('✅ Password berhasil diganti');
+}
+
+function renderUserTable() {
+  const tb = document.getElementById('userTable');
+  const users = getUsers();
+  const cu = JSON.parse(localStorage.getItem('currentUser') || 'null');
+  const roleColors = { Admin: 'b-teal', Pengurus: 'b-gold', Operator: 'b-indigo', Viewer: 'b-slate' };
+  tb.innerHTML = users.map((u, i) => `
+    <tr>
+      <td><span class="badge b-teal">${i+1}</span></td>
+      <td><strong>${u.nama}</strong>${cu&&cu.username===u.username?' <span class="badge b-teal" style="font-size:9px">Anda</span>':''}</td>
+      <td style="font-family:monospace;font-size:13px">${u.username}</td>
+      <td><span class="badge ${roleColors[u.role]||'b-slate'}">${u.role}</span></td>
+      <td style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="action-btn" style="background:rgba(79,70,229,0.12);color:var(--indigo-l);border-color:rgba(79,70,229,0.25)" onclick="bukaGantiPassword('${u.username}')">🔒 Ganti PW</button>
+        ${u.username !== 'admin' ? `<button class="action-btn del" onclick="hapusUser('${u.username}')">🗑 Hapus</button>` : ''}
+      </td>
+    </tr>`).join('');
+}
+
+
+// ===== NAV =====
+const pageInfo = {
+  dashboard:   { title: 'Dashboard', sub: 'Ringkasan data masjid' },
+  jamaah:      { title: 'Data Jamaah', sub: 'Kelola data jamaah masjid' },
+  pengurus:    { title: 'Pengurus Masjid', sub: 'Struktur kepengurusan masjid' },
+  jadwal:      { title: 'Jadwal Sholat', sub: 'Atur waktu sholat harian' },
+  imamkhatib:  { title: 'Imam & Khatib', sub: 'Profil dan jadwal imam serta khatib' },
+  kajian:      { title: 'Jadwal Kajian', sub: 'Kelola program kajian masjid' },
+  kegiatan:    { title: 'Kegiatan Masjid', sub: 'Program dan acara masjid' },
+  manajemenuser: { title: 'Manajemen User', sub: 'Kelola akun pengguna SIMAS' },
+};
+
+function showPage(page, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  if (btn) btn.classList.add('active');
+  document.getElementById('pageTitle').textContent = pageInfo[page]?.title || page;
+  document.getElementById('pageSubtitle').textContent = pageInfo[page]?.sub || '';
+}
+
+// ===== MODAL =====
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('open');
+});
+
+// ===== TOAST =====
+function showToast(msg, err = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = err ? 'rgba(225,29,72,0.95)' : 'rgba(13,148,136,0.95)';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ===== TAB SWITCH =====
+function switchTab(tab) {
+  document.getElementById('tabDaftar').classList.toggle('active', tab === 'daftar');
+  document.getElementById('tabKerangka').classList.toggle('active', tab === 'kerangka');
+  document.getElementById('tabDaftarBtn').classList.toggle('active', tab === 'daftar');
+  document.getElementById('tabKerangkaBtn').classList.toggle('active', tab === 'kerangka');
+}
+
+function switchIKTab(tab) {
+  ['profil','jadwalimam','jadwalkhatib'].forEach(t => {
+    const el = document.getElementById('ikTab' + {profil:'1',jadwalimam:'2',jadwalkhatib:'3'}[t] + 'Btn');
+    const cont = document.getElementById('ikTab' + {profil:'Profil',jadwalimam:'JadwalImam',jadwalkhatib:'JadwalKhatib'}[t]);
+    el.classList.toggle('active', t === tab);
+    cont.classList.toggle('active', t === tab);
+  });
+}
+
+function switchKajianTab(tab) {
+  document.getElementById('kajTabDaftar').classList.toggle('active', tab === 'daftar');
+  document.getElementById('kajTabKalender').classList.toggle('active', tab === 'kalender');
+  document.getElementById('kajTab1Btn').classList.toggle('active', tab === 'daftar');
+  document.getElementById('kajTab2Btn').classList.toggle('active', tab === 'kalender');
+  if (tab === 'kalender') renderCalendar();
+}
+
+// ===== JAMAAH =====
+function tambahJamaah() {
+  const nama = document.getElementById('inpNama').value.trim();
+  const alamat = document.getElementById('inpAlamat').value.trim();
+  if (!nama) { showToast('⚠️ Nama tidak boleh kosong', true); return; }
+  jamaahData.push({ nama, alamat });
+  localStorage.setItem(userKey('jamaah'), JSON.stringify(jamaahData));
+  closeModal('modalJamaah');
+  document.getElementById('inpNama').value = '';
+  document.getElementById('inpAlamat').value = '';
+  renderJamaah();
+  showToast('✅ Jamaah berhasil ditambahkan');
+}
+function hapusJamaah(i) {
+  jamaahData.splice(i, 1);
+  localStorage.setItem(userKey('jamaah'), JSON.stringify(jamaahData));
+  renderJamaah();
+  showToast('🗑️ Data jamaah dihapus');
+}
+function renderJamaah() {
+  const tb = document.getElementById('jamaahTable');
+  document.getElementById('totalJamaah').textContent = jamaahData.length;
+  if (!jamaahData.length) { tb.innerHTML = '<tr><td colspan="4"><div class="empty-state"><div class="empty-icon">👥</div><p>Belum ada data jamaah</p></div></td></tr>'; return; }
+  tb.innerHTML = jamaahData.map((d,i) => `<tr><td><span class="badge b-teal">${i+1}</span></td><td><strong>${d.nama}</strong></td><td>${d.alamat||'-'}</td><td><button class="action-btn del" onclick="hapusJamaah(${i})">🗑 Hapus</button></td></tr>`).join('');
+}
+
+// ===== PENGURUS =====
+function tambahPengurus() {
+  const nama = document.getElementById('inpNamaPengurus').value.trim();
+  const jabatan = document.getElementById('inpJabatan').value.trim();
+  const noHp = document.getElementById('inpNoHp').value.trim();
+  const periode = document.getElementById('inpPeriode').value.trim();
+  if (!nama) { showToast('⚠️ Nama tidak boleh kosong', true); return; }
+  pengurusData.push({ nama, jabatan, noHp, periode });
+  localStorage.setItem(userKey('pengurus'), JSON.stringify(pengurusData));
+  closeModal('modalPengurus');
+  ['inpNamaPengurus','inpJabatan','inpNoHp','inpPeriode'].forEach(id => document.getElementById(id).value = '');
+  renderPengurus();
+  showToast('✅ Pengurus berhasil ditambahkan');
+}
+function hapusPengurus(i) {
+  pengurusData.splice(i, 1);
+  localStorage.setItem(userKey('pengurus'), JSON.stringify(pengurusData));
+  renderPengurus();
+  showToast('🗑️ Data pengurus dihapus');
+}
+function renderPengurus() {
+  const tb = document.getElementById('pengurusTable');
+  document.getElementById('totalPengurus').textContent = pengurusData.length;
+  if (!pengurusData.length) { tb.innerHTML = '<tr><td colspan="4"><div class="empty-state"><div class="empty-icon">👤</div><p>Belum ada data pengurus</p></div></td></tr>'; renderOrgChart(); return; }
+  tb.innerHTML = pengurusData.map((d,i) => `
+    <tr>
+      <td><span class="badge b-gold">${i+1}</span></td>
+      <td><strong>${d.nama}</strong>${d.noHp?`<br><small style="color:var(--text-m);font-size:11px">📱 ${d.noHp}</small>`:''}</td>
+      <td><span class="badge b-teal">${d.jabatan||'-'}</span>${d.periode?`<br><small style="color:var(--text-m);font-size:11px">📅 ${d.periode}</small>`:''}</td>
+      <td><button class="action-btn del" onclick="hapusPengurus(${i})">🗑 Hapus</button></td>
+    </tr>`).join('');
+  renderOrgChart();
+}
+
+// ===== ORG CHART =====
+const avColors = ['av-teal','av-gold','av-indigo','av-ruby','av-slate'];
+function getInitials(n) { return n.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase(); }
+function getLevel(j) {
+  const lj = (j||'').toLowerCase();
+  if (lj.includes('ketua')) return 0;
+  if (lj.includes('wakil')) return 1;
+  if (lj.includes('sekretaris')||lj.includes('bendahara')) return 2;
+  return 3;
+}
+function renderOrgChart() {
+  const c = document.getElementById('orgChartContainer');
+  if (!pengurusData.length) { c.innerHTML = '<div class="org-empty"><div class="org-empty-icon">🏛️</div><p>Belum ada data pengurus</p><small style="font-size:12px;opacity:.6">Tambahkan pengurus terlebih dahulu</small></div>'; return; }
+  const levels = [[],[],[],[]];
+  pengurusData.forEach((d,i) => levels[getLevel(d.jabatan)].push({...d,idx:i}));
+  let html = '<div class="org-tree">';
+  let first = false;
+  levels.forEach((grp, lv) => {
+    if (!grp.length) return;
+    if (first) {
+      html += '<div class="org-vline"></div>';
+      if (grp.length > 1) {
+        html += `<div style="position:relative;display:flex;align-items:flex-start;justify-content:center;width:100%">`;
+        html += `<div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:${(grp.length-1)*170}px;height:2px;background:rgba(45,212,191,0.3);border-radius:2px"></div>`;
+        html += '<div class="org-level" style="padding-top:0">';
+      } else { html += '<div class="org-level">'; }
+    } else { html += '<div class="org-level">'; first = true; }
+    grp.forEach(d => {
+      const cls = lv===0?'ketua-utama':lv===1?'wakil':'seksi';
+      html += `<div class="org-child-col">${grp.length>1?'<div class="org-child-vline"></div>':''}<div class="org-card ${cls}"><button class="org-del" onclick="hapusPengurus(${d.idx})">×</button><div class="org-avatar ${avColors[d.idx%avColors.length]}">${getInitials(d.nama)}</div><div class="org-name">${d.nama}</div><div class="org-jabatan">${d.jabatan||'-'}</div>${d.periode?`<div style="font-size:10px;color:var(--text-m);margin-top:4px">📅 ${d.periode}</div>`:''}</div></div>`;
+    });
+    html += '</div>';
+    if (grp.length > 1) html += '</div>';
+  });
+  c.innerHTML = html + '</div>';
+}
+
+// ===== JADWAL SHOLAT =====
+function simpanJadwal() {
+  jadwalData = {
+    subuh:   document.getElementById('subuh').value,
+    dzuhur:  document.getElementById('dzuhur').value,
+    ashar:   document.getElementById('ashar').value,
+    maghrib: document.getElementById('maghrib').value,
+    isya:    document.getElementById('isya').value,
+  };
+  localStorage.setItem(userKey('jadwal'), JSON.stringify(jadwalData));
+  tampilJadwalDashboard();
+  showToast('✅ Jadwal sholat berhasil disimpan');
+}
+function tampilJadwalDashboard() {
+  ['subuh','dzuhur','ashar','maghrib','isya'].forEach(s => {
+    document.getElementById('d'+s.charAt(0).toUpperCase()+s.slice(1)).textContent = jadwalData[s]||'--:--';
+    if (jadwalData[s]) document.getElementById(s).value = jadwalData[s];
+  });
+  highlightPrayer();
+}
+function highlightPrayer() {
+  const now = new Date();
+  const cur = now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+  const items = document.querySelectorAll('.prayer-item');
+  const names = ['subuh','dzuhur','ashar','maghrib','isya'];
+  items.forEach((el,i) => el.classList.remove('now'));
+  let last = -1;
+  names.forEach((n,i) => { if (jadwalData[n] && jadwalData[n] <= cur) last = i; });
+  if (last >= 0) items[last].classList.add('now');
+}
+
+// ===== KEGIATAN =====
+function tambahKegiatan() {
+  const nama = document.getElementById('inpKegiatan').value.trim();
+  const tanggal = document.getElementById('inpTanggal').value;
+  if (!nama) { showToast('⚠️ Nama kegiatan tidak boleh kosong', true); return; }
+  kegiatanData.push({ nama, tanggal });
+  localStorage.setItem(userKey('kegiatan'), JSON.stringify(kegiatanData));
+  closeModal('modalKegiatan');
+  ['inpKegiatan','inpTanggal'].forEach(id => document.getElementById(id).value = '');
+  renderKegiatan();
+  showToast('✅ Kegiatan berhasil ditambahkan');
+}
+function hapusKegiatan(i) {
+  kegiatanData.splice(i, 1);
+  localStorage.setItem(userKey('kegiatan'), JSON.stringify(kegiatanData));
+  renderKegiatan();
+  showToast('🗑️ Kegiatan dihapus');
+}
+function renderKegiatan() {
+  const tb = document.getElementById('kegiatanTable');
+  document.getElementById('totalKegiatan').textContent = kegiatanData.length;
+  if (!kegiatanData.length) { tb.innerHTML = '<tr><td colspan="4"><div class="empty-state"><div class="empty-icon">📅</div><p>Belum ada data kegiatan</p></div></td></tr>'; return; }
+  tb.innerHTML = kegiatanData.map((d,i) => `
+    <tr>
+      <td><span class="badge b-indigo">${i+1}</span></td>
+      <td><strong>${d.nama}</strong></td>
+      <td>${d.tanggal?new Date(d.tanggal).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'-'}</td>
+      <td><button class="action-btn del" onclick="hapusKegiatan(${i})">🗑 Hapus</button></td>
+    </tr>`).join('');
+}
+
+// ===== INVENTARIS =====
+function tambahInventaris() {
+  const nama = document.getElementById('inpBarang').value.trim();
+  const jumlah = document.getElementById('inpJumlah').value;
+  const kondisi = document.getElementById('inpKondisi').value;
+  if (!nama) { showToast('⚠️ Nama barang tidak boleh kosong', true); return; }
+  inventarisData.push({ nama, jumlah, kondisi });
+  localStorage.setItem(userKey('inventaris'), JSON.stringify(inventarisData));
+  closeModal('modalInventaris');
+  document.getElementById('inpBarang').value = '';
+  document.getElementById('inpJumlah').value = '';
+  renderInventaris();
+  showToast('✅ Inventaris berhasil ditambahkan');
+}
+function hapusInventaris(i) {
+  inventarisData.splice(i,1);
+  localStorage.setItem(userKey('inventaris'), JSON.stringify(inventarisData));
+  renderInventaris();
+  showToast('🗑️ Data inventaris dihapus');
+}
+function renderInventaris() {
+  const tb = document.getElementById('inventarisTable');
+  document.getElementById('totalInventaris').textContent = inventarisData.length;
+  if (!inventarisData.length) { tb.innerHTML = '<tr><td colspan="5"><div class="empty-state"><div class="empty-icon">📦</div><p>Belum ada data inventaris</p></div></td></tr>'; return; }
+  tb.innerHTML = inventarisData.map((d,i) => {
+    const bc = d.kondisi==='Baik'?'b-green':d.kondisi==='Sedang'?'b-gold':'b-ruby';
+    return `<tr><td><span class="badge b-teal">${i+1}</span></td><td><strong>${d.nama}</strong></td><td>${d.jumlah||0}</td><td><span class="badge ${bc}">${d.kondisi||'-'}</span></td><td><button class="action-btn del" onclick="hapusInventaris(${i})">🗑 Hapus</button></td></tr>`;
+  }).join('');
+}
+
+// ===== IMAM KHATIB =====
+function tambahProfilIK() {
+  const nama = document.getElementById('ikNama').value.trim();
+  if (!nama) { showToast('⚠️ Nama tidak boleh kosong', true); return; }
+  ikData.push({
+    nama,
+    peran:    document.getElementById('ikPeran').value,
+    hp:       document.getElementById('ikHp').value.trim(),
+    riwayat:  document.getElementById('ikRiwayat').value.trim(),
+    catatan:  document.getElementById('ikCatatan').value.trim(),
+  });
+  localStorage.setItem(userKey('imamKhatib'), JSON.stringify(ikData));
+  closeModal('modalTambahIK');
+  ['ikNama','ikHp','ikRiwayat','ikCatatan'].forEach(id => document.getElementById(id).value = '');
+  renderIKProfil();
+  showToast('✅ Profil berhasil ditambahkan');
+}
+function hapusIK(i) {
+  ikData.splice(i,1);
+  localStorage.setItem(userKey('imamKhatib'), JSON.stringify(ikData));
+  renderIKProfil();
+  showToast('🗑️ Profil dihapus');
+}
+function renderIKProfil() {
+  const grid = document.getElementById('ikProfilGrid');
+  if (!ikData.length) { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🎙️</div><p>Belum ada data Imam & Khatib</p></div>'; return; }
+  grid.innerHTML = ikData.map((d,i) => `
+    <div class="ik-card">
+      <button class="ik-del" onclick="hapusIK(${i})">×</button>
+      <div class="ik-head">
+        <div class="ik-avatar">${getInitials(d.nama)}</div>
+        <div>
+          <div class="ik-name">${d.nama}</div>
+          <span class="badge b-teal" style="font-size:11px">${d.peran}</span>
+        </div>
+      </div>
+      ${d.hp?`<div class="ik-info"><span>📱</span><span>${d.hp}</span></div>`:''}
+      ${d.riwayat?`<div class="ik-info"><span>🎓</span><span>${d.riwayat}</span></div>`:''}
+      ${d.catatan?`<div class="ik-info"><span>📝</span><span>${d.catatan}</span></div>`:''}
+    </div>`).join('');
+}
+
+function tambahJadwalImam() {
+  const hari = document.getElementById('jiHari').value;
+  const entry = {
+    hari,
+    subuh:   document.getElementById('jiSubuh').value.trim(),
+    dzuhur:  document.getElementById('jiDzuhur').value.trim(),
+    ashar:   document.getElementById('jiAshar').value.trim(),
+    maghrib: document.getElementById('jiMaghrib').value.trim(),
+    isya:    document.getElementById('jiIsya').value.trim(),
+  };
+  jadwalImamData.push(entry);
+  localStorage.setItem(userKey('jadwalImam'), JSON.stringify(jadwalImamData));
+  closeModal('modalJadwalImam');
+  ['jiSubuh','jiDzuhur','jiAshar','jiMaghrib','jiIsya'].forEach(id => document.getElementById(id).value = '');
+  renderJadwalImam();
+  showToast('✅ Jadwal imam disimpan');
+}
+function hapusJadwalImam(i) {
+  jadwalImamData.splice(i,1);
+  localStorage.setItem(userKey('jadwalImam'), JSON.stringify(jadwalImamData));
+  renderJadwalImam();
+  showToast('🗑️ Jadwal imam dihapus');
+}
+function renderJadwalImam() {
+  const tb = document.getElementById('jadwalImamTable');
+  if (!jadwalImamData.length) { tb.innerHTML = '<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">🕌</div><p>Belum ada jadwal imam</p></div></td></tr>'; return; }
+  const days = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+  const sorted = [...jadwalImamData].sort((a,b) => days.indexOf(a.hari)-days.indexOf(b.hari));
+  tb.innerHTML = sorted.map((d,i) => `
+    <tr>
+      <td><span class="badge b-sky">${d.hari}</span></td>
+      <td>${d.subuh||'-'}</td><td>${d.dzuhur||'-'}</td>
+      <td>${d.ashar||'-'}</td><td>${d.maghrib||'-'}</td><td>${d.isya||'-'}</td>
+      <td><button class="action-btn del" onclick="hapusJadwalImam(${jadwalImamData.indexOf(d)})">🗑 Hapus</button></td>
+    </tr>`).join('');
+}
+
+function tambahJadwalKhatib() {
+  const tanggal = document.getElementById('jkTanggal').value;
+  const nama = document.getElementById('jkNama').value.trim();
+  if (!nama||!tanggal) { showToast('⚠️ Tanggal dan nama wajib diisi', true); return; }
+  jadwalKhatibData.push({ tanggal, nama, tema: document.getElementById('jkTema').value.trim(), status: document.getElementById('jkStatus').value });
+  localStorage.setItem(userKey('jadwalKhatib'), JSON.stringify(jadwalKhatibData));
+  closeModal('modalJadwalKhatib');
+  ['jkTanggal','jkNama','jkTema'].forEach(id => document.getElementById(id).value = '');
+  renderJadwalKhatib();
+  showToast('✅ Jadwal khatib disimpan');
+}
+function hapusJadwalKhatib(i) {
+  jadwalKhatibData.splice(i,1);
+  localStorage.setItem(userKey('jadwalKhatib'), JSON.stringify(jadwalKhatibData));
+  renderJadwalKhatib();
+  showToast('🗑️ Jadwal khatib dihapus');
+}
+function renderJadwalKhatib() {
+  const grid = document.getElementById('khatibCardGrid');
+  if (!jadwalKhatibData.length) { grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">📅</div><p>Belum ada jadwal khatib</p></div>'; return; }
+  const sorted = [...jadwalKhatibData].sort((a,b) => new Date(b.tanggal)-new Date(a.tanggal));
+  grid.innerHTML = sorted.map((d,i) => `
+    <div class="khatib-card${d.status==='Selesai'?' style="opacity:.75"':''}">
+      <button class="khatib-del" onclick="hapusJadwalKhatib(${jadwalKhatibData.indexOf(d)})">×</button>
+      <div class="khatib-date">📅 ${d.tanggal?new Date(d.tanggal).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'-'}</div>
+      <div class="khatib-name">${d.nama}</div>
+      <div class="khatib-tema">${d.tema||'—'}</div>
+      <span class="st-${d.status}">${d.status}</span>
+    </div>`).join('');
+}
+
+// ===== KAJIAN =====
+function tambahKajian() {
+  const judul = document.getElementById('kjJudul').value.trim();
+  const pemateri = document.getElementById('kjPemateri').value.trim();
+  if (!judul) { showToast('⚠️ Judul kajian tidak boleh kosong', true); return; }
+  kajianData.push({
+    judul, pemateri,
+    tema:       document.getElementById('kjTema').value.trim(),
+    tanggal:    document.getElementById('kjTanggal').value,
+    waktu:      document.getElementById('kjWaktu').value,
+    tempat:     document.getElementById('kjTempat').value.trim(),
+    jenis:      document.getElementById('kjJenis').value,
+    status:     document.getElementById('kjStatus').value,
+    keterangan: document.getElementById('kjKeterangan').value.trim(),
+    createdAt:  new Date().toISOString(),
+  });
+  localStorage.setItem(userKey('kajian'), JSON.stringify(kajianData));
+  closeModal('modalKajian');
+  ['kjJudul','kjPemateri','kjTema','kjTanggal','kjWaktu','kjTempat','kjKeterangan'].forEach(id => document.getElementById(id).value = '');
+  renderKajian();
+  updateKajianBadge();
+  renderDashKajian();
+  showToast('✅ Kajian berhasil ditambahkan');
+}
+
+function hapusKajian(i) {
+  kajianData.splice(i,1);
+  localStorage.setItem(userKey('kajian'), JSON.stringify(kajianData));
+  renderKajian();
+  updateKajianBadge();
+  renderDashKajian();
+  showToast('🗑️ Kajian dihapus');
+}
+
+function filterKajian(status, btn) {
+  kajianFilter = status;
+  document.querySelectorAll('[id^="filter"]').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderKajian();
+}
+
+function renderKajian() {
+  const grid = document.getElementById('kajianGrid');
+  const search = (document.getElementById('searchKajian')?.value || '').toLowerCase();
+  let data = [...kajianData];
+
+  // filter by status
+  if (kajianFilter !== 'semua') data = data.filter(d => d.status === kajianFilter);
+  // filter by search
+  if (search) data = data.filter(d =>
+    d.judul.toLowerCase().includes(search) ||
+    (d.pemateri||'').toLowerCase().includes(search) ||
+    (d.tema||'').toLowerCase().includes(search)
+  );
+
+  document.getElementById('totalKajian').textContent = kajianData.length;
+
+  if (!data.length) {
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">📖</div><p>Tidak ada kajian ditemukan</p></div>';
+    return;
+  }
+
+  const sorted = [...data].sort((a,b) => {
+    if (!a.tanggal && !b.tanggal) return 0;
+    if (!a.tanggal) return 1;
+    if (!b.tanggal) return -1;
+    return new Date(a.tanggal) - new Date(b.tanggal);
+  });
+
+  grid.innerHTML = sorted.map(d => {
+    const origIdx = kajianData.indexOf(d);
+    const statusColors = { Aktif:'b-teal', Selesai:'b-slate', Ditunda:'b-gold', Dibatalkan:'b-ruby' };
+    const now = new Date(); const today = now.toISOString().split('T')[0];
+    const isToday = d.tanggal === today;
+    const isPast = d.tanggal && d.tanggal < today;
+
+    return `
+    <div class="kajian-card${isPast&&d.status==='Aktif'?' style="opacity:.75"':''}">
+      <div class="kajian-head">
+        <div>
+          <div class="kajian-title">${d.judul}</div>
+          <div class="kajian-pemateri">👤 ${d.pemateri||'—'}</div>
+        </div>
+        <button class="kajian-del" onclick="hapusKajian(${origIdx})">×</button>
+      </div>
+      ${d.tema?`<div style="font-size:12px;color:var(--text-m);margin-bottom:8px;font-style:italic">📌 ${d.tema}</div>`:''}
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+        <span class="jenis-${d.jenis}">${d.jenis}</span>
+        <span class="badge ${statusColors[d.status]||'b-slate'}">${d.status}</span>
+        ${isToday?'<span class="badge b-gold" style="animation:glow 1.5s ease infinite">🔔 Hari Ini</span>':''}
+      </div>
+      <div class="kajian-meta">
+        ${d.tanggal?`<span>📅 ${new Date(d.tanggal).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}</span>`:''}
+        ${d.waktu?`<span>🕐 ${d.waktu} WIB</span>`:''}
+        ${d.tempat?`<span>📍 ${d.tempat}</span>`:''}
+      </div>
+      ${d.keterangan?`<div style="margin-top:10px;padding:9px 12px;background:rgba(255,255,255,0.03);border-radius:8px;font-size:12px;color:var(--text-m);border-left:3px solid var(--indigo)">${d.keterangan}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function renderDashKajian() {
+  const el = document.getElementById('dashKajian');
+  const today = new Date().toISOString().split('T')[0];
+  const upcoming = kajianData
+    .filter(d => d.tanggal >= today && d.status === 'Aktif')
+    .sort((a,b) => new Date(a.tanggal)-new Date(b.tanggal))
+    .slice(0,4);
+
+  if (!upcoming.length) {
+    el.innerHTML = '<div class="empty-state" style="padding:24px 0"><div class="empty-icon" style="font-size:32px">📖</div><p>Belum ada kajian mendatang</p></div>';
+    return;
+  }
+
+  el.innerHTML = upcoming.map(d => `
+    <div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)">
+      <div style="width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--indigo),var(--indigo-l));display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">📖</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:14px;font-weight:700;color:var(--white);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.judul}</div>
+        <div style="font-size:12px;color:var(--text-m);margin-top:2px">${d.pemateri?'👤 '+d.pemateri+' • ':''} ${d.tanggal?new Date(d.tanggal).toLocaleDateString('id-ID',{day:'numeric',month:'short'}):''} ${d.waktu?'• 🕐 '+d.waktu:''}</div>
+      </div>
+      <span class="jenis-${d.jenis}" style="flex-shrink:0">${d.jenis}</span>
+    </div>`).join('');
+}
+
+function updateKajianBadge() {
+  const today = new Date().toISOString().split('T')[0];
+  const count = kajianData.filter(d => d.tanggal >= today && d.status === 'Aktif').length;
+  const badge = document.getElementById('kajianBadge');
+  badge.textContent = count;
+  badge.classList.toggle('show', count > 0);
+}
+
+// ===== KALENDER KAJIAN =====
+function renderCalendar() {
+  const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const days = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+  document.getElementById('calTitle').textContent = months[calMonth] + ' ' + calYear;
+
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
+  const today = new Date();
+
+  // Build map of kajian by date
+  const kajianByDate = {};
+  kajianData.forEach(k => {
+    if (k.tanggal) {
+      if (!kajianByDate[k.tanggal]) kajianByDate[k.tanggal] = [];
+      kajianByDate[k.tanggal].push(k);
+    }
+  });
+
+  let html = '';
+  days.forEach(d => {
+    html += `<div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-m);padding:6px 2px">${d}</div>`;
+  });
+
+  for (let i = 0; i < firstDay; i++) html += '<div></div>';
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isToday = today.getFullYear()===calYear && today.getMonth()===calMonth && today.getDate()===d;
+    const hasKajian = kajianByDate[dateStr];
+    html += `<div onclick="showCalDetail('${dateStr}')" style="padding:6px 4px;border-radius:8px;cursor:pointer;transition:all .2s;position:relative;
+      ${isToday?'background:rgba(45,212,191,0.15);border:1px solid rgba(45,212,191,0.3);':'border:1px solid transparent;'}
+      ${hasKajian&&!isToday?'border-color:rgba(129,140,248,0.25);background:rgba(79,70,229,0.08);':''}"
+      onmouseover="this.style.background='rgba(255,255,255,0.06)'" onmouseout="this.style.background='${isToday?'rgba(45,212,191,0.15)':hasKajian?'rgba(79,70,229,0.08)':'transparent'}'">
+      <div style="font-size:13px;font-weight:${isToday?'800':'500'};color:${isToday?'var(--teal-l)':'var(--text)'}">${d}</div>
+      ${hasKajian?`<div style="width:6px;height:6px;background:var(--indigo-l);border-radius:50%;margin:2px auto 0"></div>`:''}
+    </div>`;
+  }
+
+  document.getElementById('calGrid').innerHTML = html;
+}
+
+function showCalDetail(dateStr) {
+  const list = kajianData.filter(k => k.tanggal === dateStr);
+  const el = document.getElementById('calDetail');
+  const dateFormatted = new Date(dateStr).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  if (!list.length) { el.innerHTML = `<div style="text-align:center;color:var(--text-m);padding:12px;font-size:13px">Tidak ada kajian pada ${dateFormatted}</div>`; return; }
+  el.innerHTML = `<div style="margin-bottom:8px;font-size:13px;font-weight:700;color:var(--white)">📖 Kajian pada ${dateFormatted}</div>` +
+    list.map(k => `
+      <div style="background:rgba(79,70,229,0.08);border:1px solid rgba(129,140,248,0.2);border-radius:12px;padding:14px;margin-bottom:8px">
+        <div style="font-weight:700;color:var(--white);margin-bottom:4px">${k.judul}</div>
+        ${k.pemateri?`<div style="font-size:12px;color:var(--text-m)">👤 ${k.pemateri}</div>`:''}
+        ${k.waktu?`<div style="font-size:12px;color:var(--text-m)">🕐 ${k.waktu} WIB</div>`:''}
+        ${k.tempat?`<div style="font-size:12px;color:var(--text-m)">📍 ${k.tempat}</div>`:''}
+        ${k.tema?`<div style="font-size:12px;color:var(--text-m)">📌 ${k.tema}</div>`:''}
+      </div>`).join('');
+}
+
+function prevMonth() { calMonth--; if (calMonth<0) { calMonth=11; calYear--; } renderCalendar(); }
+function nextMonth() { calMonth++; if (calMonth>11) { calMonth=0; calYear++; } renderCalendar(); }
+
+// ===== CLOCK =====
+function startClock() {
+  function tick() {
+    const now = new Date();
+    document.getElementById('liveClock').textContent = now.toLocaleTimeString('id-ID');
+    document.getElementById('liveDate').textContent = now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    highlightPrayer();
+  }
+  tick(); setInterval(tick, 1000);
+}
+
+// ===== RENDER ALL =====
+function renderAll() {
+  renderJamaah(); renderPengurus();
+  renderKegiatan(); renderInventaris();
+  tampilJadwalDashboard();
+  renderIKProfil(); renderJadwalImam(); renderJadwalKhatib();
+  renderKajian(); renderDashKajian(); updateKajianBadge();
+  renderUserTable();
+}
+
+// ===== AUTO LOGIN =====
+window.addEventListener('load', () => {
+  getUsers(); // initialize default users if not exist
+
+  const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+
+  if (currentUser) {
+    // Verify user still exists in users list
+    const users = getUsers();
+    const stillExists = users.find(u => u.username === currentUser.username && u.password === currentUser.password);
+    if (!stillExists) { localStorage.removeItem('currentUser'); return; }
+
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('appLayout').style.display = 'block';
+
+    document.querySelector('.user-av').innerText = currentUser.nama.charAt(0).toUpperCase();
+    document.querySelector('.user-name').innerText = currentUser.nama;
+    document.querySelector('.user-role').innerText = currentUser.role;
+    document.getElementById('navManajemenUser').style.display = currentUser.role === 'Admin' ? 'flex' : 'none';
+
+    loadUserData();
+    renderAll();
+    startClock();
+  }
+});
+
+</script>
+</body>
+</html>
